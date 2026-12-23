@@ -32,6 +32,18 @@
 
 Функция [`ServiceTx()`](mui/Src/mui.c) проверяет, какой кадр пора отправить, и передаёт его драйверу CAN.
 
+## Блок-схемы функций
+
+| Блок-схема | Исходный код |
+|---|---|
+| [Переключение режима кнопкой USER](docs/user-button.png) | [`UserButton_Update()`](button/Src/button.c#L17) |
+| [Расчёт оборотов по импульсам энкодера](docs/encoder-update.png) | [`Encoder_Update()`](encoder/Src/encoder.c#L40) |
+| [Выбор кадра по расписанию](docs/service-tx.png) | [`ServiceTx()`](mui/Src/mui.c#L41) |
+| [Постановка кадра в очередь CAN1](docs/can-transmit.png) | [`CAN1_TransmitMessage()`](can/Src/can_driver.c#L134) |
+| [Чтение кадра из FIFO0](docs/can-receive.png) | [`CAN1_ReceiveMessage()`](can/Src/can_driver.c#L95) |
+
+В основном цикле стенда вызов `CAN1_ReceiveMessage(NULL)` освобождает место в FIFO0 без сохранения принятого кадра.
+
 ## Сборка и прошивка
 
 Понадобятся Arm GNU Toolchain, GNU Make и OpenOCD. Подключите плату к ПК через USB-разъём ST-LINK и выполните команды из корня репозитория.
