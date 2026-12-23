@@ -4,6 +4,15 @@
 
 На стенде плата STM32F407G-DISC1 имитирует работу двух преобразователей частоты (ПЧ1 и ПЧ2) и передаёт данные на модуль управления и индикации (МУИ) шахтного электровоза. Скорость на дисплее МУИ меняется вместе с частотой вращения двигателя постоянного тока. Прошивка написана на C с использованием CMSIS и прямым доступом к регистрам.
 
+## Схемы из отчёта
+
+| Схема | Раздел отчёта |
+|---|---|
+| [Функциональная схема системы управления электроприводом](docs/drive-system.png) | Рис. 1, с. 4 |
+| [Включение устройства в шину CAN](docs/can-bus.png) | Рис. 2, с. 6 |
+| [Подключение компонентов стенда](docs/bench-wiring.png) | Приложение А1, с. 28 |
+| [Основной алгоритм программы](docs/main-report.png) | Приложение А2, с. 29 |
+
 ## Подключение
 
 | Компонент | Выводы STM32 |
@@ -34,15 +43,21 @@
 
 ## Блок-схемы функций
 
+[Все 9 блок-схем текущей прошивки в одном PDF](docs/algorithms.pdf) · А4, обозначения по ГОСТ 19.701-90
+
+В приложении А2 показан разбор входящих кадров МУИ. В текущей версии [основной цикл](docs/main.png) вызывает `CAN1_ReceiveMessage(NULL)` и освобождает место в FIFO0 без сохранения кадра.
+
 | Блок-схема | Исходный код |
 |---|---|
+| [Инициализация и основной цикл](docs/main.png) | [`main()`](Core/Src/main.c#L12) |
 | [Переключение режима кнопкой USER](docs/user-button.png) | [`UserButton_Update()`](button/Src/button.c#L17) |
+| [Опрос потенциометра](docs/potentiometer.png) | [`Potentiometer_Update()`](potentiometer/Src/potentiometer.c#L26) |
+| [Управление двигателем через MD13S](docs/motor-update.png) | [`md13s_update()`](motor/Src/motor.c#L64) |
 | [Расчёт оборотов по импульсам энкодера](docs/encoder-update.png) | [`Encoder_Update()`](encoder/Src/encoder.c#L40) |
 | [Выбор кадра по расписанию](docs/service-tx.png) | [`ServiceTx()`](mui/Src/mui.c#L41) |
 | [Постановка кадра в очередь CAN1](docs/can-transmit.png) | [`CAN1_TransmitMessage()`](can/Src/can_driver.c#L134) |
+| [Проверка результата передачи](docs/can-result.png) | [`CAN1_TransmissionResult()`](can/Src/can_driver.c#L188) |
 | [Чтение кадра из FIFO0](docs/can-receive.png) | [`CAN1_ReceiveMessage()`](can/Src/can_driver.c#L95) |
-
-В основном цикле стенда вызов `CAN1_ReceiveMessage(NULL)` освобождает место в FIFO0 без сохранения принятого кадра.
 
 ## Сборка и прошивка
 
