@@ -58,12 +58,3 @@
 | [Постановка кадра в очередь CAN1](docs/can-transmit.png) | [`CAN1_TransmitMessage()`](can/Src/can_driver.c#L134) |
 | [Проверка результата передачи](docs/can-result.png) | [`CAN1_TransmissionResult()`](can/Src/can_driver.c#L188) |
 | [Чтение кадра из FIFO0](docs/can-receive.png) | [`CAN1_ReceiveMessage()`](can/Src/can_driver.c#L95) |
-
-## Сборка и прошивка
-
-Понадобятся Arm GNU Toolchain, GNU Make и OpenOCD. Подключите плату к ПК через USB-разъём ST-LINK и выполните команды из корня репозитория.
-
-```sh
-make
-openocd -f openocd-can.cfg -c "program build/CAN_Receiver.hex verify reset exit"
-```
